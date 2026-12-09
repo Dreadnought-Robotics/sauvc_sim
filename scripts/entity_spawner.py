@@ -5,6 +5,7 @@ from rclpy.node import Node
 from ros_gz_interfaces.srv import SpawnEntity
 from ros_gz_interfaces.msg import EntityFactory
 from geometry_msgs.msg import Pose, Point, Quaternion
+from ament_index_python.packages import get_package_share_directory
 import random
 import os
 import time
@@ -49,8 +50,11 @@ class EntitySpawner(Node):
             ('red_flare', 1, (4, 24), (0, 12), -2.2),
         ]
         
-        # Path to your models directory
-        self.models_path = os.path.expanduser('/workspaces/isaac_ros-dev/src/sauvc_sim/models')
+        # Dynamically resolve installed sauvc_sim models directory
+        self.models_path = os.path.join(
+            get_package_share_directory('sauvc_sim'),
+            'models'
+        )
         
     def load_sdf_file(self, model_name):
         """Load SDF file content for a given model"""

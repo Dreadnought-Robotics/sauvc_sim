@@ -211,7 +211,7 @@
     <!-- Primary AUV: BlueROV2 Heavy - standardized across all competition scenes -->
     <include>
       <uri>model://bluerov2_heavy</uri>
-      <pose>11 -11.5 -0.2 0 0 1.5708</pose>
+      <pose>0 -11.5 -0.2 0 0 1.5708</pose>
     </include>
 
     <!-- Legacy demo_auv kept for reference (disable by commenting bluerov2_heavy above) -->
@@ -225,41 +225,41 @@
     <include>
       <uri>model://q_gate</uri>
       <name>q_gate0</name>
-      <pose>-15 -9 -0.2 0 0 1.5708</pose>
+      <pose>-15 -9 -0.7 0 0 1.5708</pose>
       <static>1</static>
     </include>
     
     <include>
       <uri>model://q_gate</uri>
       <name>q_gate1</name>
-      <pose>-15 0 -0.2 0 0 1.5708</pose>
+      <pose>-15 0 -0.7 0 0 1.5708</pose>
       <static>1</static>
     </include>
 
     <include>
       <uri>model://q_gate</uri>
       <name>q_gate2</name>
-      <pose>-15 9 -0.2 0 0 1.5708</pose>
+      <pose>-15 9 -0.7 0 0 1.5708</pose>
       <static>1</static>
     </include>
 
     <include>
       <uri>model://starting_zone</uri>
-      <pose>11 -11.5 -0.2 0 0 0</pose>
+      <pose>0 -11.5 -0.2 0 0 0</pose>
       <static>1</static>
     </include>
 
-    <!-- <include>
+    <include>
       <uri>model://gate</uri>
-      <pose>7 0 -2.2 0 -0 0</pose>
+      <pose>0 0 -2.2 0 -0 0</pose>
       <static>1</static>
     </include>
 
     <include>
       <uri>model://orange_flare</uri>
-      <pose>7 -3 -2.2 0 -0 0</pose>
+      <pose>0 -3 -2.2 0 -0 0</pose>
       <static>1</static>
-    </include> -->
+    </include>
 
     <include>
       <uri>model://green_mat</uri>
@@ -267,52 +267,52 @@
       <static>1</static>
     </include>
 
-    <!-- <include>
+    <include>
       <uri>model://blue_drum</uri>
-      <pose>7 10 -2.2 0 -0 0</pose>
+      <pose>1 10 -2.2 0 -0 0</pose>
       <static>1</static>
     </include>
 
     <include>
       <uri>model://red_drum</uri>
       <name>red_drum0</name>
-      <pose>9 10 -2.2 0 -0 0</pose>
+      <pose>3 10 -2.2 0 -0 0</pose>
       <static>1</static>
     </include>
 
     <include>
       <uri>model://red_drum</uri>
       <name>red_drum1</name>
-      <pose>11 10 -2.2 0 -0 0</pose>
+      <pose>-1 10 -2.2 0 -0 0</pose>
       <static>1</static>
     </include>
 
     <include>
       <uri>model://red_drum</uri>
       <name>red_drum2</name>
-      <pose>13 10 -2.2 0 -0 0</pose>
+      <pose>-3 10 -2.2 0 -0 0</pose>
       <static>1</static>
-    </include> -->
+    </include>
 
-    <!-- <include>
+    <include>
       <uri>model://golf_ball</uri>
-      <pose>7 10 -2.2 0 -0 0</pose>
-    </include> -->
+      <pose>0 10 -2.2 0 -0 0</pose>
+    </include>
 
-    <!-- <include>
+    <include>
       <uri>model://yellow_flare</uri>
-      <pose>20 5 -2.2 0 -0 0</pose>
+      <pose>2 5 -2.2 0 -0 0</pose>
     </include>
 
     <include>
       <uri>model://blue_flare</uri>
-      <pose>19.8 4 -2.2 0 -0 0</pose>
+      <pose>1.8 4 -2.2 0 -0 0</pose>
     </include>
 
     <include>
       <uri>model://red_flare</uri>
-      <pose>19.6 3 -2.2 0 -0 0</pose>
-    </include> -->
+      <pose>1.6 3 -2.2 0 -0 0</pose>
+    </include>
 
   </world>
 </sdf>
