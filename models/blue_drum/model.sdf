@@ -29,20 +29,6 @@
       <visual name="visual">
         <geometry>
           <mesh>
-<<<<<<< HEAD
-            <uri>model://meshes/drum.obj</uri>
-            <scale>0.4 0.4 0.4</scale>
-          </mesh>
-        </geometry>
-        <material>
-          <lighting>1</lighting>
-          <shader type='pixel'>
-            <normal_map>__default__</normal_map>
-          </shader>
-          <ambient>0.1 0.1 0.5 1</ambient>
-          <diffuse>0.2 0.2 1 1</diffuse>
-          <specular>0.01 0.01 0.01 1</specular>
-=======
             <uri>model://blue_drum/drum.obj</uri>
             <scale>0.2698 0.2698 0.2698</scale>
           </mesh>
@@ -51,7 +37,6 @@
           <ambient>0.03 0.09 0.24 1</ambient>
           <diffuse>0.10 0.34 0.76 1</diffuse>
           <specular>0.04 0.04 0.04 1</specular>
->>>>>>> master
           <emissive>0 0 0 1</emissive>
         </material>
       </visual>
@@ -59,13 +44,8 @@
       <collision name="collision">
         <geometry>
           <mesh>
-<<<<<<< HEAD
-            <uri>model://meshes/drum.obj</uri>
-            <scale>0.4 0.4 0.4</scale>
-=======
             <uri>model://blue_drum/drum.obj</uri>
             <scale>0.2698 0.2698 0.2698</scale>
->>>>>>> master
           </mesh>
         </geometry>
         <surface>
