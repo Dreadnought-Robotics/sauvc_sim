@@ -1,178 +1,245 @@
 <?xml version="1.0"?>
+<!--
+  Navigation gate, SAUVC 2026 rulebook, task 1:
+  "150cm wide and 100cm tall gate with striped red and green markings on port
+  and starboard sides respectively."
+
+  Stripe pattern and the 4 cm pole diameter come from the rulebook front view
+  (docs/sim-visual/reference/gate-2026.jpg). The black cross bar and the white
+  PVC ground frame come from the competition photographs (gate-2022.jpg,
+  gate+flare-2022.jpg), where the gate always stands in such a frame — that
+  frame is part of what the shipped detector was trained on, so it earns its
+  place here even though the rulebook does not spell it out.
+
+  Model origin sits on the pool floor, centred between the poles.
+-->
 <sdf version="1.8">
   <model name="gate">
     <static>true</static>
 
-    <!-- ================= LEFT POST: RED / BLACK / WHITE (x = -0.75) ================= -->
-    <link name="link_0">
-      <pose>-0.75 0 0.75 0 0 0</pose>
+    <!-- Port pole: red banded with black, white shoe at the bottom. -->
+    <link name="left_post">
+      <pose>-0.75 0 0 0 0 0</pose>
 
-      <!-- White base (10 cm: z = -0.75 to -0.65) -->
-      <visual name="white_base">
-        <pose>0 0 -0.70 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>0.10</length></cylinder>
-        </geometry>
+      <visual name="shoe">
+        <pose>0 0 0.025 0 0 0</pose>
+        <geometry><cylinder><radius>0.02</radius><length>0.05</length></cylinder></geometry>
         <material>
-          <ambient>0.9 0.9 0.9 1</ambient>
+          <ambient>0.85 0.85 0.85 1</ambient>
           <diffuse>0.95 0.95 0.95 1</diffuse>
-          <emissive>0.1 0.1 0.1 1</emissive>
+          <specular>0.10 0.10 0.10 1</specular>
         </material>
       </visual>
 
-      <!-- Full Red Core (z = -0.65 to +0.75, length = 1.40 m) -->
-      <visual name="visual">
-        <pose>0 0 0.05 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.02</radius><length>1.40</length></cylinder>
-        </geometry>
+      <visual name="band_colour_0">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry><cylinder><radius>0.020</radius><length>0.20</length></cylinder></geometry>
         <material>
-          <ambient>0.8 0.1 0.1 1</ambient>
-          <diffuse>1.0 0.1 0.1 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-          <emissive>0.2 0.02 0.02 1</emissive>
+          <ambient>0.35 0.03 0.03 1</ambient>
+          <diffuse>0.85 0.08 0.08 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
         </material>
       </visual>
-
-      <!-- Black Band 1 (~12 cm) -->
-      <visual name="black_band_1">
-        <pose>0 0 -0.35 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>0.12</length></cylinder>
-        </geometry>
+      <visual name="band_black_0">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><cylinder><radius>0.021</radius><length>0.10</length></cylinder></geometry>
         <material>
-          <ambient>0.05 0.05 0.05 1</ambient>
-          <diffuse>0.08 0.08 0.08 1</diffuse>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
         </material>
       </visual>
-
-      <!-- Black Band 2 (~12 cm) -->
-      <visual name="black_band_2">
-        <pose>0 0 0.03 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>0.12</length></cylinder>
-        </geometry>
+      <visual name="band_colour_1">
+        <pose>0 0 0.45 0 0 0</pose>
+        <geometry><cylinder><radius>0.020</radius><length>0.20</length></cylinder></geometry>
         <material>
-          <ambient>0.05 0.05 0.05 1</ambient>
-          <diffuse>0.08 0.08 0.08 1</diffuse>
+          <ambient>0.35 0.03 0.03 1</ambient>
+          <diffuse>0.85 0.08 0.08 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
         </material>
       </visual>
-
-      <!-- Black Band 3 (~12 cm) -->
-      <visual name="black_band_3">
-        <pose>0 0 0.41 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>0.12</length></cylinder>
-        </geometry>
+      <visual name="band_black_1">
+        <pose>0 0 0.60 0 0 0</pose>
+        <geometry><cylinder><radius>0.021</radius><length>0.10</length></cylinder></geometry>
         <material>
-          <ambient>0.05 0.05 0.05 1</ambient>
-          <diffuse>0.08 0.08 0.08 1</diffuse>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="band_colour_2">
+        <pose>0 0 0.75 0 0 0</pose>
+        <geometry><cylinder><radius>0.020</radius><length>0.20</length></cylinder></geometry>
+        <material>
+          <ambient>0.35 0.03 0.03 1</ambient>
+          <diffuse>0.85 0.08 0.08 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="band_black_2">
+        <pose>0 0 0.90 0 0 0</pose>
+        <geometry><cylinder><radius>0.021</radius><length>0.10</length></cylinder></geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="band_colour_3">
+        <pose>0 0 0.975 0 0 0</pose>
+        <geometry><cylinder><radius>0.020</radius><length>0.05</length></cylinder></geometry>
+        <material>
+          <ambient>0.35 0.03 0.03 1</ambient>
+          <diffuse>0.85 0.08 0.08 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
         </material>
       </visual>
 
       <collision name="collision">
-        <pose>0 0 0 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.02</radius><length>1.50</length></cylinder>
-        </geometry>
+        <pose>0 0 0.5 0 0 0</pose>
+        <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
       </collision>
     </link>
 
-    <!-- ================= RIGHT POST: GREEN / BLACK / WHITE (x = +0.75) ================= -->
-    <link name="link_0_clone">
-      <pose>0.75 0 0.75 0 0 0</pose>
+    <!-- Starboard pole: green banded with black. -->
+    <link name="right_post">
+      <pose>0.75 0 0 0 0 0</pose>
 
-      <!-- White base (10 cm: z = -0.75 to -0.65) -->
-      <visual name="white_base">
-        <pose>0 0 -0.70 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>0.10</length></cylinder>
-        </geometry>
+      <visual name="shoe">
+        <pose>0 0 0.025 0 0 0</pose>
+        <geometry><cylinder><radius>0.02</radius><length>0.05</length></cylinder></geometry>
         <material>
-          <ambient>0.9 0.9 0.9 1</ambient>
+          <ambient>0.85 0.85 0.85 1</ambient>
           <diffuse>0.95 0.95 0.95 1</diffuse>
-          <emissive>0.1 0.1 0.1 1</emissive>
+          <specular>0.10 0.10 0.10 1</specular>
         </material>
       </visual>
 
-      <!-- Full Green Core (z = -0.65 to +0.75, length = 1.40 m) -->
-      <visual name="visual">
-        <pose>0 0 0.05 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.02</radius><length>1.40</length></cylinder>
-        </geometry>
+      <visual name="band_colour_0">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry><cylinder><radius>0.020</radius><length>0.20</length></cylinder></geometry>
         <material>
-          <ambient>0.1 0.8 0.1 1</ambient>
-          <diffuse>0.1 1.0 0.1 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-          <emissive>0.02 0.2 0.02 1</emissive>
+          <ambient>0.03 0.30 0.05 1</ambient>
+          <diffuse>0.10 0.75 0.15 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
         </material>
       </visual>
-
-      <!-- Black Band 1 (~12 cm) -->
-      <visual name="black_band_1">
-        <pose>0 0 -0.35 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>0.12</length></cylinder>
-        </geometry>
+      <visual name="band_black_0">
+        <pose>0 0 0.30 0 0 0</pose>
+        <geometry><cylinder><radius>0.021</radius><length>0.10</length></cylinder></geometry>
         <material>
-          <ambient>0.05 0.05 0.05 1</ambient>
-          <diffuse>0.08 0.08 0.08 1</diffuse>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
         </material>
       </visual>
-
-      <!-- Black Band 2 (~12 cm) -->
-      <visual name="black_band_2">
-        <pose>0 0 0.03 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>0.12</length></cylinder>
-        </geometry>
+      <visual name="band_colour_1">
+        <pose>0 0 0.45 0 0 0</pose>
+        <geometry><cylinder><radius>0.020</radius><length>0.20</length></cylinder></geometry>
         <material>
-          <ambient>0.05 0.05 0.05 1</ambient>
-          <diffuse>0.08 0.08 0.08 1</diffuse>
+          <ambient>0.03 0.30 0.05 1</ambient>
+          <diffuse>0.10 0.75 0.15 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
         </material>
       </visual>
-
-      <!-- Black Band 3 (~12 cm) -->
-      <visual name="black_band_3">
-        <pose>0 0 0.41 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>0.12</length></cylinder>
-        </geometry>
+      <visual name="band_black_1">
+        <pose>0 0 0.60 0 0 0</pose>
+        <geometry><cylinder><radius>0.021</radius><length>0.10</length></cylinder></geometry>
         <material>
-          <ambient>0.05 0.05 0.05 1</ambient>
-          <diffuse>0.08 0.08 0.08 1</diffuse>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="band_colour_2">
+        <pose>0 0 0.75 0 0 0</pose>
+        <geometry><cylinder><radius>0.020</radius><length>0.20</length></cylinder></geometry>
+        <material>
+          <ambient>0.03 0.30 0.05 1</ambient>
+          <diffuse>0.10 0.75 0.15 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="band_black_2">
+        <pose>0 0 0.90 0 0 0</pose>
+        <geometry><cylinder><radius>0.021</radius><length>0.10</length></cylinder></geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+      <visual name="band_colour_3">
+        <pose>0 0 0.975 0 0 0</pose>
+        <geometry><cylinder><radius>0.020</radius><length>0.05</length></cylinder></geometry>
+        <material>
+          <ambient>0.03 0.30 0.05 1</ambient>
+          <diffuse>0.10 0.75 0.15 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
         </material>
       </visual>
 
       <collision name="collision">
-        <pose>0 0 0 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.02</radius><length>1.50</length></cylinder>
-        </geometry>
+        <pose>0 0 0.5 0 0 0</pose>
+        <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
       </collision>
     </link>
 
-    <!-- ================= TOP BLACK CROSSBAR (150 cm wide at z = 1.50) ================= -->
-    <link name="link_0_clone_0">
-      <pose>0 0 1.50 0 1.570796 0</pose>
+    <!-- Black cross bar at 100 cm. -->
+    <link name="top_bar">
+      <pose>0 0 1.0 0 1.5708 0</pose>
       <visual name="visual">
-        <pose>0 0 0 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>1.544</length></cylinder>
-        </geometry>
+        <geometry><cylinder><radius>0.02</radius><length>1.54</length></cylinder></geometry>
         <material>
-          <ambient>0.05 0.05 0.05 1</ambient>
-          <diffuse>0.08 0.08 0.08 1</diffuse>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
         </material>
       </visual>
       <collision name="collision">
-        <pose>0 0 0 0 0 0</pose>
-        <geometry>
-          <cylinder><radius>0.022</radius><length>1.544</length></cylinder>
-        </geometry>
+        <geometry><cylinder><radius>0.02</radius><length>1.54</length></cylinder></geometry>
       </collision>
     </link>
 
+    <!-- White PVC ground frame the poles are bolted into. -->
+    <link name="base_frame">
+      <pose>0 0 0.025 0 0 0</pose>
+      <visual name="rail_port">
+        <pose>-0.75 0 0 0 0 0</pose>
+        <geometry><box><size>0.05 1.10 0.05</size></box></geometry>
+        <material>
+          <ambient>0.80 0.82 0.83 1</ambient>
+          <diffuse>0.94 0.95 0.96 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="rail_starboard">
+        <pose>0.75 0 0 0 0 0</pose>
+        <geometry><box><size>0.05 1.10 0.05</size></box></geometry>
+        <material>
+          <ambient>0.80 0.82 0.83 1</ambient>
+          <diffuse>0.94 0.95 0.96 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="rail_near">
+        <pose>0 -0.55 0 0 0 0</pose>
+        <geometry><box><size>1.55 0.05 0.05</size></box></geometry>
+        <material>
+          <ambient>0.80 0.82 0.83 1</ambient>
+          <diffuse>0.94 0.95 0.96 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="rail_far">
+        <pose>0 0.55 0 0 0 0</pose>
+        <geometry><box><size>1.55 0.05 0.05</size></box></geometry>
+        <material>
+          <ambient>0.80 0.82 0.83 1</ambient>
+          <diffuse>0.94 0.95 0.96 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
   </model>
 </sdf>
